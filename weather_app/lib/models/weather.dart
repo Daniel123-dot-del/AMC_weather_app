@@ -1,0 +1,29 @@
+class Weather{
+  final String city;
+  final double temperature;
+  final String description;
+  final String mainCondition;
+  final int humidity;
+  final double windSpeed;
+
+  Weather ({
+    required this.city,
+    required this.temperature,
+    required this.mainCondition,
+    required this.description,
+    required this.humidity,
+    required this.windSpeed,
+});
+
+  factory Weather.fromJson(Map<String, dynamic> json) {
+    return Weather(
+      city: json['name'] ?? 'Unknown',
+      temperature: (json['main']['temp'] ?? 0).toDouble(),
+      mainCondition: json['weather'][0]['main'],
+      description: json['weather'][0]['main'] ?? 'Unknown',
+      humidity: json['main']['humidity'] ?? 0,
+      windSpeed: (json['wind']['speed'] ?? 0).toDouble(),
+    );
+  }
+
+}
